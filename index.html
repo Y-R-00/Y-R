@@ -1,0 +1,1907 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#08090c">
+  <meta name="description" content="YOUSIVAR — An intelligent AI ecosystem built for conversations, automation, tools, and autonomous agents.">
+  <meta name="author" content="Yousef Z. A. Shaheen">
+  <meta property="og:title" content="YOUSIVAR — Intelligence Without Boundaries">
+  <meta property="og:description" content="Explore the YOUSIVAR AI ecosystem and its developer.">
+  <meta property="og:image" content="https://i.postimg.cc/mgF69RnC/yr-00.png">
+
+  <title>YOUSIVAR — Intelligence Without Boundaries</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #08090c;
+      --bg-soft: #101218;
+      --panel: rgba(20, 23, 31, .72);
+      --white: #f4f5f8;
+      --muted: #8e95a4;
+      --silver: #c9ced8;
+      --accent: #9dbdff;
+      --accent-2: #6e8cff;
+      --border: rgba(255,255,255,.10);
+      --radius: 22px;
+      --font: "Space Grotesk", "Inter", sans-serif;
+      --mx: 50%;
+      --my: 50%;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: auto;
+      background: var(--bg);
+    }
+
+    body {
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--white);
+      overflow-x: hidden;
+      line-height: 1.6;
+      cursor: auto;
+    }
+
+    body.ar {
+      font-family: "Cairo", sans-serif;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    ::selection {
+      color: #08090c;
+      background: #c5d7ff;
+    }
+
+    /* CINEMATIC BACKGROUND */
+
+    .ambient {
+      position: fixed;
+      inset: 0;
+      z-index: -3;
+      pointer-events: none;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at 50% -20%, rgba(76,103,170,.18), transparent 55%),
+        radial-gradient(ellipse at 90% 55%, rgba(43,64,115,.10), transparent 45%),
+        #08090c;
+    }
+
+    .ambient::before,
+    .ambient::after {
+      content: "";
+      position: absolute;
+      width: 65vw;
+      height: 65vw;
+      border-radius: 50%;
+      filter: blur(120px);
+      opacity: .15;
+      animation: ambientFloat 18s ease-in-out infinite alternate;
+    }
+
+    .ambient::before {
+      background: #4269b5;
+      top: -35%;
+      left: -20%;
+    }
+
+    .ambient::after {
+      background: #252e65;
+      right: -25%;
+      bottom: -40%;
+      animation-delay: -8s;
+    }
+
+    @keyframes ambientFloat {
+      from { transform: translate3d(0,0,0) scale(1); }
+      to { transform: translate3d(9vw,7vh,0) scale(1.2); }
+    }
+
+    /* FILM GRAIN */
+
+    .grain {
+      position: fixed;
+      inset: -50%;
+      width: 200%;
+      height: 200%;
+      z-index: 100;
+      pointer-events: none;
+      opacity: .055;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.95' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");
+      animation: grainMove .22s steps(2) infinite;
+    }
+
+    @keyframes grainMove {
+      0% { transform: translate(0,0); }
+      25% { transform: translate(-2%,1%); }
+      50% { transform: translate(1%,-2%); }
+      75% { transform: translate(2%,2%); }
+      100% { transform: translate(-1%,1%); }
+    }
+
+    /* SPOTLIGHT */
+
+    .spotlight {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background: radial-gradient(
+        600px circle at var(--mx) var(--my),
+        rgba(111,148,255,.075),
+        transparent 65%
+      );
+    }
+
+    /* CURSOR */
+
+    .cursor {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 12px;
+      height: 12px;
+      border: 1px solid rgba(255,255,255,.8);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 200;
+      transform: translate(-50%,-50%);
+      transition:
+        width .3s ease,
+        height .3s ease,
+        background .3s ease,
+        border-color .3s ease;
+      display: none;
+    }
+
+    .cursor.active {
+      width: 42px;
+      height: 42px;
+      background: rgba(157,189,255,.12);
+      border-color: var(--accent);
+    }
+
+    @media (pointer: fine) and (min-width: 900px) {
+      .cursor {
+        display: block;
+      }
+    }
+
+    /* PROGRESS BAR */
+
+    .progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 2px;
+      width: 0%;
+      background: linear-gradient(90deg,#668cff,#d7e3ff);
+      z-index: 300;
+      box-shadow: 0 0 15px #668cff;
+    }
+
+    /* NAVIGATION */
+
+    .nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 50;
+      padding: 20px 5%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid transparent;
+      transition: .4s ease;
+    }
+
+    .nav.scrolled {
+      background: rgba(8,9,12,.78);
+      backdrop-filter: blur(22px);
+      border-color: var(--border);
+      padding-top: 13px;
+      padding-bottom: 13px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      font-size: 17px;
+    }
+
+    .brand img {
+      width: 43px;
+      height: 43px;
+      object-fit: contain;
+      border-radius: 12px;
+      filter: drop-shadow(0 0 12px rgba(130,160,255,.25));
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+      color: #b3b9c6;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .nav-links a {
+      transition: color .3s;
+    }
+
+    .nav-links a:hover {
+      color: white;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .lang-btn,
+    .menu-btn {
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,.04);
+      color: white;
+      padding: 9px 14px;
+      border-radius: 30px;
+      cursor: pointer;
+      font-size: 11px;
+      letter-spacing: 1px;
+    }
+
+    .menu-btn {
+      display: none;
+    }
+
+    /* GENERAL */
+
+    .container {
+      width: min(1200px, 90%);
+      margin: auto;
+    }
+
+    .section {
+      position: relative;
+      padding: 135px 0;
+    }
+
+    .eyebrow {
+      color: var(--accent);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 27px;
+      height: 1px;
+      background: var(--accent);
+    }
+
+    .section-title {
+      font-size: clamp(38px, 6vw, 75px);
+      line-height: 1.04;
+      font-weight: 700;
+      letter-spacing: -3px;
+      margin: 25px 0;
+    }
+
+    .gradient-text {
+      background: linear-gradient(110deg,#fff 15%,#a5b7dc 50%,#617cae 90%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .section-desc {
+      color: var(--muted);
+      max-width: 600px;
+      font-size: 15px;
+      line-height: 1.9;
+    }
+
+    /* MASKED TEXT REVEAL */
+
+    .reveal {
+      overflow: hidden;
+      display: block;
+    }
+
+    .reveal > span {
+      display: block;
+      transform: translateY(110%) rotate(4deg);
+      opacity: .2;
+      transition:
+        transform 1s cubic-bezier(.16,1,.3,1),
+        opacity 1s ease;
+    }
+
+    .reveal.visible > span {
+      transform: translateY(0) rotate(0);
+      opacity: 1;
+    }
+
+    /* HERO */
+
+    .hero {
+      min-height: 100svh;
+      position: relative;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      padding: 140px 0 80px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr .8fr;
+      align-items: center;
+      gap: 50px;
+    }
+
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 15px;
+      border: 1px solid var(--border);
+      border-radius: 30px;
+      background: rgba(255,255,255,.035);
+      color: #c3cbd9;
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 30px;
+    }
+
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #9bbcff;
+      box-shadow: 0 0 15px #729bff;
+      animation: pulse 1.8s infinite;
+    }
+
+    @keyframes pulse {
+      50% { opacity: .35; transform: scale(.7); }
+    }
+
+    .hero-title {
+      font-size: clamp(55px, 9vw, 118px);
+      font-weight: 800;
+      line-height: .94;
+      letter-spacing: -7px;
+    }
+
+    .hero-title .symbol {
+      color: #9cb8ee;
+      text-shadow: 0 0 45px rgba(120,160,255,.3);
+    }
+
+    .hero-subtitle {
+      font-size: clamp(16px,2vw,22px);
+      color: #c3c9d5;
+      margin: 30px 0 15px;
+      letter-spacing: 1px;
+    }
+
+    .hero-desc {
+      color: var(--muted);
+      font-size: 14px;
+      max-width: 530px;
+      line-height: 1.9;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-top: 35px;
+    }
+
+    .btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 15px 23px;
+      border-radius: 5px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      transition: .3s ease;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      color: #090b11;
+      background: linear-gradient(120deg,#f0f3fa,#a5bce9);
+      border-color: transparent;
+    }
+
+    .btn-primary:hover {
+      box-shadow: 0 0 40px rgba(125,159,255,.3);
+      transform: translateY(-3px);
+    }
+
+    .btn-outline {
+      color: white;
+      background: rgba(255,255,255,.035);
+    }
+
+    .btn-outline:hover {
+      background: rgba(255,255,255,.10);
+      border-color: rgba(255,255,255,.3);
+    }
+
+    .hero-visual {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 440px;
+    }
+
+    .orb {
+      width: min(350px,80vw);
+      aspect-ratio: 1;
+      border-radius: 50%;
+      position: relative;
+      background:
+        radial-gradient(circle at 35% 30%,rgba(255,255,255,.18),transparent 25%),
+        radial-gradient(circle at 50% 50%,#1a263e 0%,#0b0e17 58%,#050609 75%);
+      box-shadow:
+        inset 0 0 60px rgba(120,160,255,.1),
+        0 0 100px rgba(75,105,180,.16);
+      animation: orbFloat 7s ease-in-out infinite;
+    }
+
+    .orb::before {
+      content: "";
+      position: absolute;
+      inset: -2px;
+      border-radius: 50%;
+      border: 1px solid rgba(173,198,255,.5);
+      animation: rotate 15s linear infinite;
+    }
+
+    .orb::after {
+      content: "";
+      position: absolute;
+      inset: 20px -20px;
+      border: 1px solid rgba(173,198,255,.16);
+      border-radius: 50%;
+      transform: rotate(-30deg);
+    }
+
+    .orb-logo {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+    }
+
+    .orb-logo img {
+      width: 62%;
+      height: 62%;
+      object-fit: contain;
+      filter: drop-shadow(0 0 35px rgba(151,183,255,.3));
+    }
+
+    @keyframes orbFloat {
+      50% { transform: translateY(-18px) rotate(2deg); }
+    }
+
+    @keyframes rotate {
+      to { transform: rotate(360deg); }
+    }
+
+    .orbit-label {
+      position: absolute;
+      bottom: 8%;
+      right: -2%;
+      padding: 12px 16px;
+      background: rgba(15,19,29,.82);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+      color: #d5deef;
+      font-size: 9px;
+      letter-spacing: 2px;
+    }
+
+    .hero-bottom {
+      position: absolute;
+      bottom: 30px;
+      left: 5%;
+      right: 5%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: #626978;
+      font-size: 9px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .scroll-indicator {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .scroll-line {
+      width: 55px;
+      height: 1px;
+      background: #79869f;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .scroll-line::after {
+      content: "";
+      position: absolute;
+      width: 25px;
+      height: 100%;
+      background: white;
+      animation: scan 1.5s infinite;
+    }
+
+    @keyframes scan {
+      from { left: -30px; }
+      to { left: 60px; }
+    }
+
+    /* MARQUEE */
+
+    .marquee {
+      padding: 23px 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      overflow: hidden;
+      background: rgba(255,255,255,.018);
+    }
+
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marquee 35s linear infinite;
+    }
+
+    .marquee-item {
+      color: #778093;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      padding: 0 35px;
+    }
+
+    .marquee-item span {
+      color: var(--accent);
+      margin-right: 35px;
+    }
+
+    @keyframes marquee {
+      to { transform: translateX(-50%); }
+    }
+
+    /* FEATURES */
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3,1fr);
+      gap: 17px;
+      margin-top: 60px;
+    }
+
+    .feature-card {
+      position: relative;
+      padding: 32px;
+      min-height: 245px;
+      border: 1px solid var(--border);
+      background: linear-gradient(145deg,rgba(255,255,255,.055),rgba(255,255,255,.012));
+      border-radius: var(--radius);
+      overflow: hidden;
+      transition: transform .4s,border-color .4s,background .4s;
+      --card-x: 50%;
+      --card-y: 50%;
+    }
+
+    .feature-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(350px circle at var(--card-x) var(--card-y),rgba(130,164,255,.12),transparent 60%);
+      opacity: 0;
+      transition: opacity .4s;
+    }
+
+    .feature-card:hover::before {
+      opacity: 1;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-7px);
+      border-color: rgba(151,184,255,.4);
+    }
+
+    .feature-icon {
+      width: 45px;
+      height: 45px;
+      border: 1px solid rgba(157,189,255,.25);
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      color: var(--accent);
+      font-size: 20px;
+      margin-bottom: 28px;
+      background: rgba(157,189,255,.05);
+    }
+
+    .feature-card h3 {
+      font-size: 18px;
+      margin-bottom: 12px;
+      position: relative;
+    }
+
+    .feature-card p {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.9;
+      position: relative;
+    }
+
+    /* ARCHITECTURE */
+
+    .architecture {
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      background: linear-gradient(180deg,rgba(255,255,255,.018),transparent);
+    }
+
+    .architecture-grid {
+      display: grid;
+      grid-template-columns: repeat(4,1fr);
+      gap: 14px;
+      margin-top: 50px;
+    }
+
+    .tech-card {
+      padding: 25px 18px;
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      background: rgba(255,255,255,.025);
+    }
+
+    .tech-card span {
+      color: var(--accent);
+      font-size: 9px;
+      letter-spacing: 2px;
+    }
+
+    .tech-card h3 {
+      margin-top: 13px;
+      font-size: 16px;
+    }
+
+    .tech-card p {
+      color: var(--muted);
+      font-size: 11px;
+      margin-top: 7px;
+      line-height: 1.8;
+    }
+
+    /* PROJECT STATUS */
+
+    .status-panel {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: center;
+      padding: 45px;
+      border: 1px solid var(--border);
+      border-radius: 25px;
+      background: linear-gradient(135deg,rgba(35,46,72,.42),rgba(255,255,255,.018));
+      margin-top: 55px;
+    }
+
+    .status-list {
+      display: grid;
+      gap: 16px;
+    }
+
+    .status-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 13px;
+      border-bottom: 1px solid var(--border);
+      font-size: 12px;
+    }
+
+    .status-item span:first-child {
+      color: #c8cedb;
+    }
+
+    .status-tag {
+      color: #b7cbff;
+      font-size: 9px;
+      letter-spacing: 1px;
+      padding: 5px 9px;
+      border: 1px solid rgba(157,189,255,.25);
+      border-radius: 30px;
+      white-space: nowrap;
+    }
+
+    .status-note {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.9;
+      margin-top: 20px;
+    }
+
+    /* DEVELOPER */
+
+    .developer {
+      overflow: hidden;
+    }
+
+    .developer-grid {
+      display: grid;
+      grid-template-columns: .8fr 1.2fr;
+      align-items: center;
+      gap: 75px;
+      margin-top: 55px;
+    }
+
+    .developer-image-wrap {
+      position: relative;
+      max-width: 410px;
+      margin: auto;
+    }
+
+    .developer-image-wrap::before {
+      content: "";
+      position: absolute;
+      inset: -12px;
+      border: 1px solid rgba(157,189,255,.25);
+      border-radius: 25px;
+      transform: rotate(-4deg);
+    }
+
+    .developer-image {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      border-radius: 20px;
+      position: relative;
+      filter: grayscale(18%);
+      box-shadow: 0 30px 100px rgba(0,0,0,.5);
+    }
+
+    .developer-badge {
+      position: absolute;
+      bottom: 20px;
+      left: -25px;
+      padding: 14px 18px;
+      background: rgba(10,13,20,.88);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(15px);
+      border-radius: 10px;
+      font-size: 10px;
+      letter-spacing: 2px;
+    }
+
+    .developer-name {
+      font-size: clamp(32px,5vw,58px);
+      line-height: 1.12;
+      letter-spacing: -2px;
+      margin: 20px 0;
+    }
+
+    .developer-location {
+      color: var(--accent);
+      font-size: 12px;
+      letter-spacing: 1px;
+      margin-bottom: 25px;
+    }
+
+    .developer-bio {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 2;
+      max-width: 540px;
+    }
+
+    .developer-meta {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 28px;
+    }
+
+    .meta-pill {
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 9px 12px;
+      color: #c5cad4;
+      font-size: 9px;
+      letter-spacing: 1px;
+    }
+
+    /* SOCIAL LINKS */
+
+    .social-section {
+      border-top: 1px solid var(--border);
+    }
+
+    .social-grid {
+      display: grid;
+      grid-template-columns: repeat(4,1fr);
+      gap: 12px;
+      margin-top: 50px;
+    }
+
+    .social-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 19px 17px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: rgba(255,255,255,.025);
+      color: #d2d7e1;
+      font-size: 12px;
+      transition: .3s ease;
+    }
+
+    .social-link:hover {
+      background: rgba(157,189,255,.08);
+      border-color: rgba(157,189,255,.35);
+      transform: translateY(-4px);
+    }
+
+    .social-link .arrow {
+      color: var(--accent);
+      transition: transform .3s;
+    }
+
+    .social-link:hover .arrow {
+      transform: translate(3px,-3px);
+    }
+
+    /* EMAIL */
+
+    .email-grid {
+      display: grid;
+      grid-template-columns: repeat(3,1fr);
+      gap: 13px;
+      margin-top: 35px;
+    }
+
+    .email-card {
+      padding: 24px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: rgba(255,255,255,.025);
+    }
+
+    .email-card span {
+      color: var(--muted);
+      font-size: 10px;
+      display: block;
+      margin-bottom: 10px;
+    }
+
+    .email-card a {
+      color: #dbe4f8;
+      font-size: 12px;
+      overflow-wrap: anywhere;
+    }
+
+    /* FOOTER */
+
+    .footer {
+      border-top: 1px solid var(--border);
+      padding: 55px 0 30px;
+      background: rgba(0,0,0,.2);
+    }
+
+    .footer-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 30px;
+      flex-wrap: wrap;
+      padding-bottom: 40px;
+    }
+
+    .footer-brand {
+      font-size: 29px;
+      font-weight: 800;
+      letter-spacing: 3px;
+    }
+
+    .footer-brand span {
+      color: var(--accent);
+    }
+
+    .footer-note {
+      color: var(--muted);
+      font-size: 11px;
+      max-width: 330px;
+      line-height: 1.9;
+    }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      flex-wrap: wrap;
+      border-top: 1px solid var(--border);
+      padding-top: 25px;
+      color: #697181;
+      font-size: 10px;
+      letter-spacing: 1px;
+    }
+
+    /* ARABIC MODE */
+
+    body.ar .nav,
+    body.ar .hero,
+    body.ar .section {
+      direction: rtl;
+    }
+
+    body.ar .eyebrow {
+      letter-spacing: 0;
+    }
+
+    body.ar .hero-title,
+    body.ar .section-title,
+    body.ar .developer-name {
+      letter-spacing: 0;
+    }
+
+    body.ar .hero-bottom {
+      direction: ltr;
+    }
+
+    body.ar .feature-card,
+    body.ar .tech-card,
+    body.ar .status-panel,
+    body.ar .social-link,
+    body.ar .email-card {
+      text-align: right;
+    }
+
+    /* RESPONSIVE */
+
+    @media(max-width: 950px) {
+      .hero-grid,
+      .developer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-content {
+        text-align: center;
+      }
+
+      .hero-kicker,
+      .hero-actions {
+        justify-content: center;
+      }
+
+      .hero-desc {
+        margin: auto;
+      }
+
+      .hero-visual {
+        min-height: 350px;
+      }
+
+      .features-grid {
+        grid-template-columns: repeat(2,1fr);
+      }
+
+      .architecture-grid {
+        grid-template-columns: repeat(2,1fr);
+      }
+
+      .social-grid {
+        grid-template-columns: repeat(3,1fr);
+      }
+
+      .developer-grid {
+        gap: 55px;
+      }
+
+      .developer-content {
+        text-align: center;
+      }
+
+      .developer-bio {
+        margin: auto;
+      }
+
+      .developer-meta {
+        justify-content: center;
+      }
+
+      .developer-image-wrap {
+        width: min(350px,85%);
+      }
+    }
+
+    @media(max-width: 650px) {
+      .nav {
+        padding: 15px 5%;
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 75px;
+        left: 5%;
+        right: 5%;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 15px;
+        border: 1px solid var(--border);
+        border-radius: 15px;
+        background: rgba(10,12,18,.96);
+        backdrop-filter: blur(20px);
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .nav-links a {
+        padding: 13px;
+      }
+
+      .menu-btn {
+        display: block;
+      }
+
+      .hero {
+        padding-top: 130px;
+        padding-bottom: 100px;
+      }
+
+      .hero-title {
+        font-size: clamp(48px,15vw,75px);
+        letter-spacing: -4px;
+      }
+
+      .hero-visual {
+        min-height: 290px;
+      }
+
+      .orb {
+        width: 250px;
+      }
+
+      .hero-bottom {
+        bottom: 20px;
+        font-size: 7px;
+      }
+
+      .section {
+        padding: 90px 0;
+      }
+
+      .section-title {
+        letter-spacing: -1.5px;
+      }
+
+      .features-grid,
+      .architecture-grid,
+      .status-panel,
+      .email-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .status-panel {
+        padding: 25px;
+      }
+
+      .social-grid {
+        grid-template-columns: repeat(2,1fr);
+      }
+
+      .social-link {
+        padding: 16px 12px;
+        font-size: 10px;
+      }
+
+      .developer-badge {
+        left: -10px;
+      }
+
+      .footer-top,
+      .footer-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      body.ar .hero-content {
+        text-align: center;
+      }
+    }
+
+    @media(prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+      }
+
+      .grain {
+        display: none;
+      }
+
+      .cursor {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="ambient"></div>
+  <div class="spotlight"></div>
+  <div class="grain"></div>
+  <div class="cursor"></div>
+  <div class="progress"></div>
+
+  <!-- NAVIGATION -->
+
+  <nav class="nav">
+    <a href="#home" class="brand magnetic">
+      <img src="https://i.postimg.cc/mgF69RnC/yr-00.png" alt="YOUSIVAR emblem">
+      <span>YOUSIVAR<span class="gradient-text">–Ω</span></span>
+    </a>
+
+    <div class="nav-links" id="navLinks">
+      <a href="#home" data-en="Home" data-ar="الرئيسية">Home</a>
+      <a href="#about" data-en="About" data-ar="عن المشروع">About</a>
+      <a href="#technology" data-en="Technology" data-ar="التقنيات">Technology</a>
+      <a href="#developer" data-en="Developer" data-ar="المطور">Developer</a>
+      <a href="#contact" data-en="Contact" data-ar="التواصل">Contact</a>
+    </div>
+
+    <div class="nav-actions">
+      <button class="lang-btn magnetic" id="langToggle">AR / EN</button>
+      <button class="menu-btn" id="menuToggle" aria-label="Toggle navigation">☰</button>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+
+        <div class="hero-content">
+          <div class="hero-kicker reveal">
+            <span> <i class="live-dot"></i> </span>
+            <span data-en="NEXT GENERATION AI ECOSYSTEM" data-ar="منظومة الذكاء الاصطناعي من الجيل القادم">NEXT GENERATION AI ECOSYSTEM</span>
+          </div>
+
+          <h1 class="hero-title">
+            <span class="reveal"><span>YOU</span></span>
+            <span class="reveal"><span>SIVAR<span class="symbol">–Ω</span></span></span>
+          </h1>
+
+          <p class="hero-subtitle reveal">
+            <span data-en="INTELLIGENCE WITHOUT BOUNDARIES." data-ar="ذكاء اصطناعي بلا حدود.">INTELLIGENCE WITHOUT BOUNDARIES.</span>
+          </p>
+
+          <p class="hero-desc" data-en="An Android-first AI ecosystem designed to bring intelligent conversations, model orchestration, automation, tools, and autonomous agents into one connected platform." data-ar="منظومة ذكاء اصطناعي تبدأ من Android، وتهدف إلى جمع المحادثات الذكية وتوجيه النماذج والأتمتة والأدوات والوكلاء المستقلين ضمن منصة واحدة مترابطة.">
+            An Android-first AI ecosystem designed to bring intelligent conversations, model orchestration, automation, tools, and autonomous agents into one connected platform.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary magnetic" href="https://github.com/Y-S-94/Yousivar-Ui" target="_blank" rel="noopener noreferrer">
+              <span data-en="EXPLORE PROJECT" data-ar="استكشف المشروع">EXPLORE PROJECT</span>
+              <span>↗</span>
+            </a>
+
+            <a class="btn btn-outline magnetic" href="#developer">
+              <span data-en="MEET THE DEVELOPER" data-ar="تعرف على المطور">MEET THE DEVELOPER</span>
+              <span>↓</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-visual" data-parallax="0.12">
+          <div class="orb">
+            <div class="orb-logo">
+              <img src="https://i.postimg.cc/mgF69RnC/yr-00.png" alt="YOUSIVAR logo">
+            </div>
+          </div>
+          <div class="orbit-label">AI • ENGINEERING • INNOVATION</div>
+        </div>
+
+      </div>
+
+      <div class="hero-bottom">
+        <div>EST. 2026 · DIGITAL INTELLIGENCE</div>
+        <div class="scroll-indicator">
+          <span data-en="SCROLL TO EXPLORE" data-ar="مرر لاستكشاف المشروع">SCROLL TO EXPLORE</span>
+          <span class="scroll-line"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- MARQUEE -->
+
+    <div class="marquee">
+      <div class="marquee-track">
+        <div class="marquee-item">ARTIFICIAL INTELLIGENCE <span>✦</span> AUTOMATION <span>✦</span> OPEN ARCHITECTURE <span>✦</span> INTELLIGENT TOOLS <span>✦</span></div>
+        <div class="marquee-item">ARTIFICIAL INTELLIGENCE <span>✦</span> AUTOMATION <span>✦</span> OPEN ARCHITECTURE <span>✦</span> INTELLIGENT TOOLS <span>✦</span></div>
+      </div>
+    </div>
+
+    <!-- ABOUT -->
+
+    <section class="section" id="about">
+      <div class="container">
+
+        <div class="eyebrow reveal"><span data-en="THE VISION" data-ar="الرؤية">THE VISION</span></div>
+
+        <h2 class="section-title reveal">
+          <span data-en="One ecosystem.<br><span class='gradient-text'>Infinite possibilities.</span>" data-ar="منظومة واحدة.<br><span class='gradient-text'>إمكانيات بلا حدود.</span>">
+            One ecosystem.<br><span class="gradient-text">Infinite possibilities.</span>
+          </span>
+        </h2>
+
+        <p class="section-desc reveal" data-en="YOUSIVAR is an evolving software platform built around a modular AI architecture. Its vision is to connect conversational AI, intelligent tools, knowledge retrieval, automation, and developer workflows through a unified experience." data-ar="YOUSIVAR منصة برمجية قيد التطوير تعتمد بنية ذكاء اصطناعي معيارية، وتهدف إلى ربط المحادثات الذكية والأدوات واسترجاع المعرفة والأتمتة وسير عمل المطورين ضمن تجربة موحدة.">
+          YOUSIVAR is an evolving software platform built around a modular AI architecture. Its vision is to connect conversational AI, intelligent tools, knowledge retrieval, automation, and developer workflows through a unified experience.
+        </p>
+
+        <div class="features-grid">
+
+          <article class="feature-card spotlight-card">
+            <div class="feature-icon">◈</div>
+            <h3 data-en="Intelligent Conversations" data-ar="المحادثات الذكية">Intelligent Conversations</h3>
+            <p data-en="Persistent conversations, message management, streaming responses, and a foundation for multi-provider AI experiences." data-ar="محادثات محفوظة وإدارة للرسائل واستجابات متدفقة وبنية لدعم تجارب الذكاء الاصطناعي متعددة المزودين.">
+              Persistent conversations, message management, streaming responses, and a foundation for multi-provider AI experiences.
+            </p>
+          </article>
+
+          <article class="feature-card spotlight-card">
+            <div class="feature-icon">⌘</div>
+            <h3 data-en="AI Provider Registry" data-ar="إدارة مزودي الذكاء الاصطناعي">AI Provider Registry</h3>
+            <p data-en="A modular provider architecture designed for model selection, secure credentials, and unified AI routing." data-ar="بنية معيارية لإدارة مزودي النماذج واختيارها وتخزين بيانات الاعتماد بصورة آمنة وتوجيه الطلبات.">
+              A modular provider architecture designed for model selection, secure credentials, and unified AI routing.
+            </p>
+          </article>
+
+          <article class="feature-card spotlight-card">
+            <div class="feature-icon">⌬</div>
+            <h3 data-en="Knowledge & RAG" data-ar="قاعدة المعرفة وRAG">Knowledge & RAG</h3>
+            <p data-en="A developing knowledge layer for document processing, retrieval, and user-isolated information access." data-ar="طبقة معرفة قيد التطوير لمعالجة المستندات واسترجاع المعلومات وعزل بيانات كل مستخدم.">
+              A developing knowledge layer for document processing, retrieval, and user-isolated information access.
+            </p>
+          </article>
+
+          <article class="feature-card spotlight-card">
+            <div class="feature-icon">⚙</div>
+            <h3 data-en="Intelligent Tools" data-ar="الأدوات الذكية">Intelligent Tools</h3>
+            <p data-en="A growing tool runtime with structured processing and controlled execution capabilities." data-ar="بيئة أدوات قابلة للتوسع لمعالجة البيانات وتنفيذ العمليات ضمن ضوابط محددة.">
+              A growing tool runtime with structured processing and controlled execution capabilities.
+            </p>
+          </article>
+
+          <article class="feature-card spotlight-card">
+            <div class="feature-icon">⟁</div>
+            <h3 data-en="Autonomous Agents" data-ar="الوكلاء المستقلون">Autonomous Agents</h3>
+            <p data-en="A modular foundation for bounded AI workflows, authorized tools, and multi-step task orchestration." data-ar="بنية أولية لسير عمل ذكي متعدد الخطوات مع أدوات مصرح بها وحدود تنفيذ واضحة.">
+              A modular foundation for bounded AI workflows, authorized tools, and multi-step task orchestration.
+            </p>
+          </article>
+
+          <article class="feature-card spotlight-card">
+            <div class="feature-icon">▣</div>
+            <h3 data-en="Developer Ecosystem" data-ar="بيئة المطور">Developer Ecosystem</h3>
+            <p data-en="An evolving platform architecture connecting mobile experiences, backend services, APIs, and automation." data-ar="بنية منصة متطورة تربط تطبيق الهاتف وخدمات الخادم وواجهات API والأتمتة.">
+              An evolving platform architecture connecting mobile experiences, backend services, APIs, and automation.
+            </p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- TECHNOLOGY -->
+
+    <section class="section architecture" id="technology">
+      <div class="container">
+        <div class="eyebrow reveal"><span data-en="ENGINEERING STACK" data-ar="البنية التقنية">ENGINEERING STACK</span></div>
+
+        <h2 class="section-title reveal">
+          <span data-en="Built with <span class='gradient-text'>purpose.</span>" data-ar="هندسة بتصميم <span class='gradient-text'>مدروس.</span>">
+            Built with <span class="gradient-text">purpose.</span>
+          </span>
+        </h2>
+
+        <p class="section-desc reveal" data-en="A modular engineering foundation designed for maintainability, security, and future expansion." data-ar="بنية هندسية معيارية مصممة لقابلية الصيانة والأمان والتوسع المستقبلي.">
+          A modular engineering foundation designed for maintainability, security, and future expansion.
+        </p>
+
+        <div class="architecture-grid">
+          <div class="tech-card">
+            <span>01 / MOBILE</span>
+            <h3>Kotlin & Jetpack Compose</h3>
+            <p>Native Android application architecture and modern UI.</p>
+          </div>
+
+          <div class="tech-card">
+            <span>02 / BACKEND</span>
+            <h3>Fastify & TypeScript</h3>
+            <p>Typed APIs, authentication, and backend services.</p>
+          </div>
+
+          <div class="tech-card">
+            <span>03 / DATABASE</span>
+            <h3>PostgreSQL</h3>
+            <p>Persistent data, ownership boundaries, and migrations.</p>
+          </div>
+
+          <div class="tech-card">
+            <span>04 / API</span>
+            <h3>OpenAPI</h3>
+            <p>Structured API contracts and integration documentation.</p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- DEVELOPMENT STATUS -->
+
+    <section class="section">
+      <div class="container">
+        <div class="eyebrow reveal"><span data-en="PROJECT DEVELOPMENT" data-ar="حالة تطوير المشروع">PROJECT DEVELOPMENT</span></div>
+
+        <h2 class="section-title reveal">
+          <span data-en="A platform in <span class='gradient-text'>evolution.</span>" data-ar="منصة في <span class='gradient-text'>تطور مستمر.</span>">
+            A platform in <span class="gradient-text">evolution.</span>
+          </span>
+        </h2>
+
+        <div class="status-panel">
+          <div>
+            <h3 style="font-size:26px;margin-bottom:15px" data-en="Building the next layer of intelligence." data-ar="نبني الطبقة التالية من الذكاء.">
+              Building the next layer of intelligence.
+            </h3>
+
+            <p class="section-desc" data-en="The project is actively evolving. Some core backend and Android capabilities have been implemented, while advanced subsystems continue through integration and verification." data-ar="المشروع في مرحلة تطوير مستمرة. تم تنفيذ مجموعة من الوظائف الأساسية في الخادم وتطبيق Android، بينما تستمر عملية دمج الأنظمة المتقدمة والتحقق منها.">
+              The project is actively evolving. Some core backend and Android capabilities have been implemented, while advanced subsystems continue through integration and verification.
+            </p>
+
+            <p class="status-note" data-en="Feature availability depends on the current implementation and deployment configuration. Planned systems are not represented as production-ready." data-ar="يعتمد توفر الميزات على حالة التنفيذ وإعدادات النشر الحالية. لا يتم تقديم الأنظمة المخطط لها على أنها جاهزة للإنتاج.">
+              Feature availability depends on the current implementation and deployment configuration. Planned systems are not represented as production-ready.
+            </p>
+
+            <a href="https://github.com/Y-S-94/Yousivar-Ui" target="_blank" rel="noopener noreferrer" class="btn btn-outline magnetic" style="margin-top:25px">
+              VIEW SOURCE CODE ↗
+            </a>
+          </div>
+
+          <div class="status-list">
+            <div class="status-item">
+              <span>Android Native</span>
+              <span class="status-tag">IN DEVELOPMENT</span>
+            </div>
+            <div class="status-item">
+              <span>Backend API</span>
+              <span class="status-tag">IMPLEMENTED CORE</span>
+            </div>
+            <div class="status-item">
+              <span>Persistent Conversations</span>
+              <span class="status-tag">IMPLEMENTED CORE</span>
+            </div>
+            <div class="status-item">
+              <span>AI Provider Registry</span>
+              <span class="status-tag">IN DEVELOPMENT</span>
+            </div>
+            <div class="status-item">
+              <span>RAG & Knowledge Base</span>
+              <span class="status-tag">IN DEVELOPMENT</span>
+            </div>
+            <div class="status-item">
+              <span>Agents & Sandbox</span>
+              <span class="status-tag">IN DEVELOPMENT</span>
+            </div>
+            <div class="status-item">
+              <span>External Integrations</span>
+              <span class="status-tag">IN DEVELOPMENT</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DEVELOPER -->
+
+    <section class="section developer" id="developer">
+      <div class="container">
+        <div class="eyebrow reveal"><span data-en="THE DEVELOPER" data-ar="المطور">THE DEVELOPER</span></div>
+
+        <div class="developer-grid">
+          <div class="developer-image-wrap" data-parallax="0.08">
+            <img
+              class="developer-image"
+              src="https://i.postimg.cc/TP0jL4Tv/IMG-20261024-092327-822.jpg"
+              alt="Yousef Z. A. Shaheen"
+              loading="lazy"
+            >
+            <div class="developer-badge">FOUNDER · DEVELOPER</div>
+          </div>
+
+          <div class="developer-content">
+            <div class="eyebrow">CREATOR OF YOUSIVAR</div>
+
+            <h2 class="developer-name">
+              Yousef Z.<br>
+              <span class="gradient-text">A. Shaheen</span>
+            </h2>
+
+            <p class="developer-location">
+              AMMAN, JORDAN 🇯🇴<br>
+              HAIFA, PALESTINE 🇵🇸
+            </p>
+
+            <p class="developer-bio" data-en="An independent technology developer focused on software engineering, artificial intelligence, automation, and practical digital solutions. YOUSIVAR represents an ongoing effort to build a connected, modular, and extensible AI ecosystem." data-ar="مطور تقني مستقل يركز على هندسة البرمجيات والذكاء الاصطناعي والأتمتة والحلول الرقمية العملية. يمثل YOUSIVAR مشروعاً مستمراً لبناء منظومة ذكاء اصطناعي مترابطة وقابلة للتوسع والتطوير.">
+              An independent technology developer focused on software engineering, artificial intelligence, automation, and practical digital solutions. YOUSIVAR represents an ongoing effort to build a connected, modular, and extensible AI ecosystem.
+            </p>
+
+            <div class="developer-meta">
+              <span class="meta-pill">SOFTWARE ENGINEERING</span>
+              <span class="meta-pill">ARTIFICIAL INTELLIGENCE</span>
+              <span class="meta-pill">AUTOMATION</span>
+            </div>
+
+            <div style="margin-top:30px">
+              <a class="btn btn-primary magnetic" href="https://github.com/Y-S-94" target="_blank" rel="noopener noreferrer">
+                DEVELOPER GITHUB ↗
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SOCIAL MEDIA -->
+
+    <section class="section social-section" id="contact">
+      <div class="container">
+        <div class="eyebrow reveal"><span data-en="CONNECT WITH THE DEVELOPER" data-ar="تواصل مع المطور">CONNECT WITH THE DEVELOPER</span></div>
+
+        <h2 class="section-title reveal">
+          <span data-en="Let's <span class='gradient-text'>connect.</span>" data-ar="لنبقَ على <span class='gradient-text'>تواصل.</span>">
+            Let's <span class="gradient-text">connect.</span>
+          </span>
+        </h2>
+
+        <p class="section-desc reveal" data-en="Find the developer across social platforms and follow the journey of YOUSIVAR." data-ar="تابع حسابات المطور على المنصات المختلفة وواكب رحلة تطوير YOUSIVAR.">
+          Find the developer across social platforms and follow the journey of YOUSIVAR.
+        </p>
+
+        <div class="social-grid">
+
+          <a class="social-link magnetic" href="https://www.tiktok.com/@zix8ii?_r=1&_d=f3c01a6371bii9&sec_uid=" target="_blank" rel="noopener noreferrer">
+            TikTok <span class="arrow">↗</span>
+          </a>
+
+          <a class="social-link magnetic" href="https://www.facebook.com/share/19u4QUKFTL/" target="_blank" rel="noopener noreferrer">
+            Facebook <span class="arrow">↗</span>
+          </a>
+
+          <a class="social-link magnetic" href="https://www.snapchat.com/add/fi1_oo?share_id=ez2rePla17Q&locale=ar-JO" target="_blank" rel="noopener noreferrer">
+            Snapchat <span class="arrow">↗</span>
+          </a>
+
+          <a class="social-link magnetic" href="https://t.me/B0SS_S1" target="_blank" rel="noopener noreferrer">
+            Telegram <span class="arrow">↗</span>
+          </a>
+
+          <a class="social-link magnetic" href="https://www.instagram.com/_55.0_?cplk=cGNucHY5bzlxYzl0" target="_blank" rel="noopener noreferrer">
+            Instagram <span class="arrow">↗</span>
+          </a>
+
+          <a class="social-link magnetic" href="https://wa.link/lc6f5w" target="_blank" rel="noopener noreferrer">
+            WhatsApp <span class="arrow">↗</span>
+          </a>
+
+          <a class="social-link magnetic" href="https://x.com/You_sh94" target="_blank" rel="noopener noreferrer">
+            X / Twitter <span class="arrow">↗</span>
+          </a>
+
+          <a class="social-link magnetic" href="https://www.threads.com/@1.0_v_?invite=0" target="_blank" rel="noopener noreferrer">
+            Threads <span class="arrow">↗</span>
+          </a>
+
+          <a class="social-link magnetic" href="https://www.linkedin.com/in/yousef-z-445aba414?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener noreferrer">
+            LinkedIn <span class="arrow">↗</span>
+          </a>
+
+          <a class="social-link magnetic" href="https://discord.gg/kgwKFPTmZE" target="_blank" rel="noopener noreferrer">
+            Discord <span class="arrow">↗</span>
+          </a>
+
+          <a class="social-link magnetic" href="https://youtube.com/@shaheenos?si=zhAQOa0MO2K6jKiS" target="_blank" rel="noopener noreferrer">
+            YouTube <span class="arrow">↗</span>
+          </a>
+
+          <a class="social-link magnetic" href="https://github.com/Y-S-94" target="_blank" rel="noopener noreferrer">
+            GitHub <span class="arrow">↗</span>
+          </a>
+
+        </div>
+
+        <!-- EMAIL -->
+
+        <div style="margin-top:75px">
+          <div class="eyebrow"><span data-en="EMAIL DIRECTORY" data-ar="البريد الإلكتروني">EMAIL DIRECTORY</span></div>
+
+          <div class="email-grid">
+            <div class="email-card">
+              <span>PROJECT EMAIL</span>
+              <a href="mailto:yousivar.00@gmail.com">yousivar.00@gmail.com</a>
+            </div>
+
+            <div class="email-card">
+              <span>GMAIL</span>
+              <a href="mailto:shaheen.group000@gmail.com">shaheen.group000@gmail.com</a>
+            </div>
+
+            <div class="email-card">
+              <span>YAHOO MAIL</span>
+              <a href="mailto:shaheen.group000@yahoo.com">shaheen.group000@yahoo.com</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <div class="footer-brand">YOU<span>SIVAR</span>–Ω</div>
+          <p class="footer-note" style="margin-top:12px" data-en="Intelligence is not a destination. It is an evolving architecture." data-ar="الذكاء ليس وجهة نهائية، بل بنية تتطور باستمرار.">
+            Intelligence is not a destination. It is an evolving architecture.
+          </p>
+        </div>
+
+        <a class="btn btn-outline magnetic" href="https://github.com/Y-S-94/Yousivar-Ui" target="_blank" rel="noopener noreferrer">
+          PROJECT REPOSITORY ↗
+        </a>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© <span id="year"></span> YOUSIVAR–Ω. ALL RIGHTS RESERVED.</span>
+        <span>DESIGNED & DEVELOPED BY YOUSEF Z. A. SHAHEEN</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- CINEMATIC INTERACTIONS -->
+
+  <script type="module">
+    const reducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    const finePointer = window.matchMedia(
+      "(pointer: fine)"
+    ).matches;
+
+    // LENIS SMOOTH SCROLL
+
+    if (!reducedMotion) {
+      try {
+        const { default: Lenis } = await import(
+          "https://cdn.jsdelivr.net/npm/lenis@1.3.11/+esm"
+        );
+
+        const lenis = new Lenis({
+          duration: 1.25,
+          easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+          smoothWheel: true,
+          wheelMultiplier: 0.9,
+          touchMultiplier: 1.5,
+          lerp: 0.08
+        });
+
+        function raf(time) {
+          lenis.raf(time);
+          requestAnimationFrame(raf);
+        }
+
+        requestAnimationFrame(raf);
+
+        document.querySelectorAll('a[href^="#"]').forEach(link => {
+          link.addEventListener("click", event => {
+            const target = document.querySelector(
+              link.getAttribute("href")
+            );
+
+            if (target) {
+              event.preventDefault();
+              lenis.scrollTo(target, { offset: -75 });
+            }
+          });
+        });
+
+      } catch (error) {
+        console.warn("Lenis unavailable; native scrolling remains active.", error);
+        document.documentElement.style.scrollBehavior = "smooth";
+      }
+    }
+
+    // REVEAL OBSERVER
+
+    const revealObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, {
+      threshold: 0.12,
+      rootMargin: "0px 0px -35px 0px"
+    });
+
+    document.querySelectorAll(".reveal").forEach(element => {
+      revealObserver.observe(element);
+    });
+
+    // NAVIGATION STATE
+
+    const nav = document.querySelector(".nav");
+    const progress = document.querySelector(".progress");
+
+    let scrollFrame = false;
+
+    window.addEventListener("scroll", () => {
+      if (scrollFrame) return;
+
+      scrollFrame = true;
+
+      requestAnimationFrame(() => {
+        const scrollTop = window.scrollY;
+        const maxScroll = document.documentElement.scrollHeight - innerHeight;
+        const percentage = maxScroll > 0
+          ? (scrollTop / maxScroll) * 100
+          : 0;
+
+        nav.classList.toggle("scrolled", scrollTop > 30);
+        progress.style.width = percentage + "%";
+
+        scrollFrame = false;
+      });
+    }, { passive: true });
+
+    // PARALLAX
+
+    if (!reducedMotion) {
+      const parallaxElements = document.querySelectorAll("[data-parallax]");
+      let parallaxFrame = false;
+
+      function updateParallax() {
+        const viewport = window.innerHeight;
+
+        parallaxElements.forEach(element => {
+          const speed = Number(element.dataset.parallax) || 0.1;
+          const rect = element.getBoundingClientRect();
+          const center = rect.top + rect.height / 2;
+          const distance = center - viewport / 2;
+
+          element.style.transform =
+            `translate3d(0, ${-distance * speed}px, 0)`;
+        });
+
+        parallaxFrame = false;
+      }
+
+      window.addEventListener("scroll", () => {
+        if (!parallaxFrame) {
+          parallaxFrame = true;
+          requestAnimationFrame(updateParallax);
+        }
+      }, { passive: true });
+
+      updateParallax();
+    }
+
+    // SPOTLIGHT TRACKING
+
+    if (finePointer) {
+      document.addEventListener("pointermove", event => {
+        document.documentElement.style.setProperty("--mx", event.clientX + "px");
+        document.documentElement.style.setProperty("--my", event.clientY + "px");
+      }, { passive: true });
+
+      document.querySelectorAll(".spotlight-card").forEach(card => {
+        card.addEventListener("pointermove", event => {
+          const rect = card.getBoundingClientRect();
+
+          card.style.setProperty("--card-x", (event.clientX - rect.left) + "px");
+          card.style.setProperty("--card-y", (event.clientY - rect.top) + "px");
+        }, { passive: true });
+      });
+    }
+
+    // TRAILING CURSOR
+
+    const cursor = document.querySelector(".cursor");
+
+    if (finePointer && !reducedMotion) {
+      let mouseX = innerWidth / 2;
+      let mouseY = innerHeight / 2;
+      let cursorX = mouseX;
+      let cursorY = mouseY;
+
+      document.addEventListener("pointermove", event => {
+        mouseX = event.clientX;
+        mouseY = event.clientY;
+      }, { passive: true });
+
+      function animateCursor() {
+        cursorX += (mouseX - cursorX) * 0.17;
+        cursorY += (mouseY - cursorY) * 0.17;
+
+        cursor.style.left = cursorX + "px";
+        cursor.style.top = cursorY + "px";
+
+        requestAnimationFrame(animateCursor);
+      }
+
+      animateCursor();
+
+      document.querySelectorAll("a,button,.feature-card").forEach(element => {
+        element.addEventListener("pointerenter", () => {
+          cursor.classList.add("active");
+        });
+
+        element.addEventListener("pointerleave", () => {
+          cursor.classList.remove("active");
+        });
+      });
+    }
+
+    // MAGNETIC BUTTONS
+
+    if (finePointer && !reducedMotion) {
+      document.querySelectorAll(".magnetic").forEach(element => {
+        element.addEventListener("pointermove", event => {
+          const rect = element.getBoundingClientRect();
+          const x = event.clientX - rect.left - rect.width / 2;
+          const y = event.clientY - rect.top - rect.height / 2;
+
+          element.style.transform =
+            `translate3d(${x * 0.12}px, ${y * 0.18}px, 0)`;
+        });
+
+        element.addEventListener("pointerleave", () => {
+          element.style.transform = "";
+        });
+      });
+    }
+
+    // MOBILE NAVIGATION
+
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
+
+    menuToggle.addEventListener("click", () => {
+      navLinks.classList.toggle("open");
+    });
+
+    navLinks.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+      });
+    });
+
+    // ARABIC / ENGLISH SWITCH
+
+    const langToggle = document.getElementById("langToggle");
+    let currentLanguage = "en";
+
+    function updateLanguage(language) {
+      currentLanguage = language;
+      document.documentElement.lang = language;
+      document.body.classList.toggle("ar", language === "ar");
+      document.documentElement.dir = language === "ar" ? "rtl" : "ltr";
+
+      document.querySelectorAll("[data-en][data-ar]").forEach(element => {
+        const content = element.dataset[language];
+        if (content !== undefined) {
+          element.innerHTML = content;
+        }
+      });
+
+      langToggle.textContent = language === "en" ? "AR / EN" : "EN / AR";
+    }
+
+    langToggle.addEventListener("click", () => {
+      updateLanguage(currentLanguage === "en" ? "ar" : "en");
+    });
+
+    // FOOTER YEAR
+
+    document.getElementById("year").textContent =
+      new Date().getFullYear();
+
+    // INITIAL REVEAL
+
+    requestAnimationFrame(() => {
+      document.querySelectorAll(".hero .reveal").forEach((element, index) => {
+        setTimeout(() => element.classList.add("visible"), 150 + index * 140);
+      });
+    });
+  </script>
+
+</body>
+</html>
